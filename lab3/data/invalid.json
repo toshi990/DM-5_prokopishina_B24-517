@@ -1,0 +1,5 @@
+{
+  "incidents": [
+    {"id": "BAD-001", "impact": 101, "urgency": 5}
+  ]
+}

@@ -1,0 +1,437 @@
+Конфигурация: Эксперимент 2: Impact.Medium - Generalized Bell
+
+Операции: минимум / максимум
+
+WA в строке правила = alpha*z / сумма alpha.
+
+RMS^2 в строке правила = alpha*z^2 / сумма alpha.
+
+Сумма вкладов WA даёт WA; корень из суммы вкладов RMS^2 даёт RMS.
+
+Активность проверяется до округления: напечатанное 0.000 может быть положительным.
+
+Инцидент: INC-001
+Некорректное отображение внутреннего информационного портала
+Пользователи: всего 1000, затронуто 800
+Impact = 80.000; Urgency = 1.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.001; Medium=0.199; High=0.646
+  Urgency: Low=0.917; Medium=0.059; High=0.001
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.001; z=0.000
+  t1 = AND(Impact.Low=0.001, Urgency.Low=0.917) = 0.001
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.001; z=25.000
+  t1 = AND(Impact.Low=0.001, Urgency.Medium=0.059) = 0.001
+  alpha*z=0.034; alpha*z^2=0.849; WA=0.035; RMS^2=0.879
+R3: alpha=0.199; z=30.000
+  t1 = AND(Impact.Medium=0.199, Urgency.Low=0.917) = 0.199
+  alpha*z=5.982; alpha*z^2=179.462; WA=6.192; RMS^2=185.746
+R4: alpha=0.059; z=50.000
+  t1 = AND(Impact.Medium=0.199, Urgency.Medium=0.059) = 0.059
+  alpha*z=2.941; alpha*z^2=147.059; WA=3.044; RMS^2=152.208
+R5: alpha=0.646; z=57.000
+  t1 = AND(Impact.Low=0.001, Urgency.High=0.001) = 0.001
+  t2 = AND(Impact.High=0.646, Urgency.Low=0.917) = 0.646
+  t3 = OR(t1=0.001, t2=0.646) = 0.646
+  alpha*z=36.802; alpha*z^2=2097.737; WA=38.091; RMS^2=2171.191
+R6: alpha=0.059; z=82.000
+  t1 = AND(Impact.Medium=0.199, Urgency.High=0.001) = 0.001
+  t2 = AND(Impact.High=0.646, Urgency.Medium=0.059) = 0.059
+  t3 = OR(t1=0.001, t2=0.059) = 0.059
+  alpha*z=4.824; alpha*z^2=395.529; WA=4.992; RMS^2=409.379
+R7: alpha=0.001; z=100.000
+  t1 = AND(Impact.High=0.646, Urgency.High=0.001) = 0.001
+  alpha*z=0.075; alpha*z^2=7.460; WA=0.077; RMS^2=7.722
+Сумма alpha = 0.966
+Сумма alpha*z = 50.658
+Сумма alpha*z^2 = 2828.097
+Priority (WA) = 52.432
+Priority (RMS) = 54.103
+
+Инцидент: INC-002
+Сбои печати в одном подразделении
+Пользователи: всего 120, затронуто 24
+Impact = 20.000; Urgency = 3.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.646; Medium=0.199; High=0.001
+  Urgency: Low=0.500; Medium=0.500; High=0.008
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.500; z=0.000
+  t1 = AND(Impact.Low=0.646, Urgency.Low=0.500) = 0.500
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.500; z=25.000
+  t1 = AND(Impact.Low=0.646, Urgency.Medium=0.500) = 0.500
+  alpha*z=12.500; alpha*z^2=312.500; WA=8.825; RMS^2=220.616
+R3: alpha=0.199; z=30.000
+  t1 = AND(Impact.Medium=0.199, Urgency.Low=0.500) = 0.199
+  alpha*z=5.982; alpha*z^2=179.462; WA=4.223; RMS^2=126.695
+R4: alpha=0.199; z=50.000
+  t1 = AND(Impact.Medium=0.199, Urgency.Medium=0.500) = 0.199
+  alpha*z=9.970; alpha*z^2=498.506; WA=7.039; RMS^2=351.931
+R5: alpha=0.008; z=57.000
+  t1 = AND(Impact.Low=0.646, Urgency.High=0.008) = 0.008
+  t2 = AND(Impact.High=0.001, Urgency.Low=0.500) = 0.001
+  t3 = OR(t1=0.008, t2=0.001) = 0.008
+  alpha*z=0.465; alpha*z^2=26.520; WA=0.328; RMS^2=18.722
+R6: alpha=0.008; z=82.000
+  t1 = AND(Impact.Medium=0.199, Urgency.High=0.008) = 0.008
+  t2 = AND(Impact.High=0.001, Urgency.Medium=0.500) = 0.001
+  t3 = OR(t1=0.008, t2=0.001) = 0.008
+  alpha*z=0.669; alpha*z^2=54.885; WA=0.473; RMS^2=38.747
+R7: alpha=0.001; z=100.000
+  t1 = AND(Impact.High=0.001, Urgency.High=0.008) = 0.001
+  alpha*z=0.136; alpha*z^2=13.585; WA=0.096; RMS^2=9.591
+Сумма alpha = 1.416
+Сумма alpha*z = 29.723
+Сумма alpha*z^2 = 1085.458
+Priority (WA) = 20.983
+Priority (RMS) = 27.682
+
+Инцидент: INC-003
+Задержка формирования аналитических отчётов
+Пользователи: всего 200, затронуто 100
+Impact = 50.000; Urgency = 5.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.047; Medium=1.000; High=0.047
+  Urgency: Low=0.083; Medium=1.000; High=0.083
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.047; z=0.000
+  t1 = AND(Impact.Low=0.047, Urgency.Low=0.083) = 0.047
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.047; z=25.000
+  t1 = AND(Impact.Low=0.047, Urgency.Medium=1.000) = 0.047
+  alpha*z=1.186; alpha*z^2=29.641; WA=0.874; RMS^2=21.858
+R3: alpha=0.083; z=30.000
+  t1 = AND(Impact.Medium=1.000, Urgency.Low=0.083) = 0.083
+  alpha*z=2.495; alpha*z^2=74.855; WA=1.840; RMS^2=55.201
+R4: alpha=1.000; z=50.000
+  t1 = AND(Impact.Medium=1.000, Urgency.Medium=1.000) = 1.000
+  alpha*z=50.000; alpha*z^2=2500.000; WA=36.872; RMS^2=1843.591
+R5: alpha=0.047; z=57.000
+  t1 = AND(Impact.Low=0.047, Urgency.High=0.083) = 0.047
+  t2 = AND(Impact.High=0.047, Urgency.Low=0.083) = 0.047
+  t3 = OR(t1=0.047, t2=0.047) = 0.047
+  alpha*z=2.703; alpha*z^2=154.087; WA=1.993; RMS^2=113.629
+R6: alpha=0.083; z=82.000
+  t1 = AND(Impact.Medium=1.000, Urgency.High=0.083) = 0.083
+  t2 = AND(Impact.High=0.047, Urgency.Medium=1.000) = 0.047
+  t3 = OR(t1=0.083, t2=0.047) = 0.083
+  alpha*z=6.820; alpha*z^2=559.253; WA=5.029; RMS^2=412.414
+R7: alpha=0.047; z=100.000
+  t1 = AND(Impact.High=0.047, Urgency.High=0.083) = 0.047
+  alpha*z=4.743; alpha*z^2=474.259; WA=3.497; RMS^2=349.736
+Сумма alpha = 1.356
+Сумма alpha*z = 67.947
+Сумма alpha*z^2 = 3792.095
+Priority (WA) = 50.106
+Priority (RMS) = 52.881
+
+Инцидент: INC-004
+Снижение производительности CRM-системы
+Пользователи: всего 400, затронуто 260
+Impact = 65.000; Urgency = 6.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.008; Medium=0.799; High=0.231
+  Urgency: Low=0.027; Medium=0.941; High=0.231
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.008; z=0.000
+  t1 = AND(Impact.Low=0.008, Urgency.Low=0.027) = 0.008
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.008; z=25.000
+  t1 = AND(Impact.Low=0.008, Urgency.Medium=0.941) = 0.008
+  alpha*z=0.204; alpha*z^2=5.102; WA=0.153; RMS^2=3.830
+R3: alpha=0.027; z=30.000
+  t1 = AND(Impact.Medium=0.799, Urgency.Low=0.027) = 0.027
+  alpha*z=0.798; alpha*z^2=23.937; WA=0.599; RMS^2=17.973
+R4: alpha=0.799; z=50.000
+  t1 = AND(Impact.Medium=0.799, Urgency.Medium=0.941) = 0.799
+  alpha*z=39.970; alpha*z^2=1998.502; WA=30.010; RMS^2=1500.523
+R5: alpha=0.027; z=57.000
+  t1 = AND(Impact.Low=0.008, Urgency.High=0.231) = 0.008
+  t2 = AND(Impact.High=0.231, Urgency.Low=0.027) = 0.027
+  t3 = OR(t1=0.008, t2=0.027) = 0.027
+  alpha*z=1.516; alpha*z^2=86.414; WA=1.138; RMS^2=64.881
+R6: alpha=0.231; z=82.000
+  t1 = AND(Impact.Medium=0.799, Urgency.High=0.231) = 0.231
+  t2 = AND(Impact.High=0.231, Urgency.Medium=0.941) = 0.231
+  t3 = OR(t1=0.231, t2=0.231) = 0.231
+  alpha*z=18.981; alpha*z^2=1556.439; WA=14.251; RMS^2=1168.612
+R7: alpha=0.231; z=100.000
+  t1 = AND(Impact.High=0.231, Urgency.High=0.231) = 0.231
+  alpha*z=23.148; alpha*z^2=2314.752; WA=17.380; RMS^2=1737.971
+Сумма alpha = 1.332
+Сумма alpha*z = 84.617
+Сумма alpha*z^2 = 5985.147
+Priority (WA) = 63.532
+Priority (RMS) = 67.036
+
+Инцидент: INC-005
+Недоступность VPN для части удалённых сотрудников
+Пользователи: всего 300, затронуто 105
+Impact = 35.000; Urgency = 8.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.231; Medium=0.799; High=0.008
+  Urgency: Low=0.002; Medium=0.165; High=0.769
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.002; z=0.000
+  t1 = AND(Impact.Low=0.231, Urgency.Low=0.002) = 0.002
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.165; z=25.000
+  t1 = AND(Impact.Low=0.231, Urgency.Medium=0.165) = 0.165
+  alpha*z=4.124; alpha*z^2=103.093; WA=3.071; RMS^2=76.763
+R3: alpha=0.002; z=30.000
+  t1 = AND(Impact.Medium=0.799, Urgency.Low=0.002) = 0.002
+  alpha*z=0.074; alpha*z^2=2.225; WA=0.055; RMS^2=1.657
+R4: alpha=0.165; z=50.000
+  t1 = AND(Impact.Medium=0.799, Urgency.Medium=0.165) = 0.165
+  alpha*z=8.247; alpha*z^2=412.371; WA=6.141; RMS^2=307.051
+R5: alpha=0.231; z=57.000
+  t1 = AND(Impact.Low=0.231, Urgency.High=0.769) = 0.231
+  t2 = AND(Impact.High=0.008, Urgency.Low=0.002) = 0.002
+  t3 = OR(t1=0.231, t2=0.002) = 0.231
+  alpha*z=13.194; alpha*z^2=752.063; WA=9.824; RMS^2=559.985
+R6: alpha=0.769; z=82.000
+  t1 = AND(Impact.Medium=0.799, Urgency.High=0.769) = 0.769
+  t2 = AND(Impact.High=0.008, Urgency.Medium=0.165) = 0.008
+  t3 = OR(t1=0.769, t2=0.008) = 0.769
+  alpha*z=63.019; alpha*z^2=5167.561; WA=46.924; RMS^2=3847.761
+R7: alpha=0.008; z=100.000
+  t1 = AND(Impact.High=0.008, Urgency.High=0.769) = 0.008
+  alpha*z=0.816; alpha*z^2=81.626; WA=0.608; RMS^2=60.778
+Сумма alpha = 1.343
+Сумма alpha*z = 89.475
+Сумма alpha*z^2 = 6518.939
+Priority (WA) = 66.623
+Priority (RMS) = 69.671
+
+Инцидент: INC-006
+Недоступность кадрового портала
+Пользователи: всего 1000, затронуто 900
+Impact = 90.000; Urgency = 4.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.000; Medium=0.073; High=0.858
+  Urgency: Low=0.231; Medium=0.941; High=0.027
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.000; z=0.000
+  t1 = AND(Impact.Low=0.000, Urgency.Low=0.231) = 0.000
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.000; z=25.000
+  t1 = AND(Impact.Low=0.000, Urgency.Medium=0.941) = 0.000
+  alpha*z=0.010; alpha*z^2=0.256; WA=0.008; RMS^2=0.203
+R3: alpha=0.073; z=30.000
+  t1 = AND(Impact.Medium=0.073, Urgency.Low=0.231) = 0.073
+  alpha*z=2.191; alpha*z^2=65.745; WA=1.735; RMS^2=52.049
+R4: alpha=0.073; z=50.000
+  t1 = AND(Impact.Medium=0.073, Urgency.Medium=0.941) = 0.073
+  alpha*z=3.652; alpha*z^2=182.624; WA=2.892; RMS^2=144.579
+R5: alpha=0.231; z=57.000
+  t1 = AND(Impact.Low=0.000, Urgency.High=0.027) = 0.000
+  t2 = AND(Impact.High=0.858, Urgency.Low=0.231) = 0.231
+  t3 = OR(t1=0.000, t2=0.231) = 0.231
+  alpha*z=13.194; alpha*z^2=752.063; WA=10.445; RMS^2=595.392
+R6: alpha=0.858; z=82.000
+  t1 = AND(Impact.Medium=0.073, Urgency.High=0.027) = 0.027
+  t2 = AND(Impact.High=0.858, Urgency.Medium=0.941) = 0.858
+  t3 = OR(t1=0.027, t2=0.858) = 0.858
+  alpha*z=70.368; alpha*z^2=5770.193; WA=55.709; RMS^2=4568.137
+R7: alpha=0.027; z=100.000
+  t1 = AND(Impact.High=0.858, Urgency.High=0.027) = 0.027
+  alpha*z=2.660; alpha*z^2=265.970; WA=2.106; RMS^2=210.563
+Сумма alpha = 1.263
+Сумма alpha*z = 92.076
+Сумма alpha*z^2 = 7036.851
+Priority (WA) = 72.895
+Priority (RMS) = 74.639
+
+Инцидент: INC-007
+Нарушение работы модуля ERP
+Пользователи: всего 200, затронуто 50
+Impact = 25.000; Urgency = 9.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.500; Medium=0.341; High=0.002
+  Urgency: Low=0.001; Medium=0.059; High=0.917
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.001; z=0.000
+  t1 = AND(Impact.Low=0.500, Urgency.Low=0.001) = 0.001
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.059; z=25.000
+  t1 = AND(Impact.Low=0.500, Urgency.Medium=0.059) = 0.059
+  alpha*z=1.471; alpha*z^2=36.765; WA=1.528; RMS^2=38.210
+R3: alpha=0.001; z=30.000
+  t1 = AND(Impact.Medium=0.341, Urgency.Low=0.001) = 0.001
+  alpha*z=0.022; alpha*z^2=0.671; WA=0.023; RMS^2=0.698
+R4: alpha=0.059; z=50.000
+  t1 = AND(Impact.Medium=0.341, Urgency.Medium=0.059) = 0.059
+  alpha*z=2.941; alpha*z^2=147.059; WA=3.057; RMS^2=152.839
+R5: alpha=0.500; z=57.000
+  t1 = AND(Impact.Low=0.500, Urgency.High=0.917) = 0.500
+  t2 = AND(Impact.High=0.002, Urgency.Low=0.001) = 0.001
+  t3 = OR(t1=0.500, t2=0.001) = 0.500
+  alpha*z=28.500; alpha*z^2=1624.500; WA=29.620; RMS^2=1688.348
+R6: alpha=0.341; z=82.000
+  t1 = AND(Impact.Medium=0.341, Urgency.High=0.917) = 0.341
+  t2 = AND(Impact.High=0.002, Urgency.Medium=0.059) = 0.002
+  t3 = OR(t1=0.341, t2=0.002) = 0.341
+  alpha*z=27.927; alpha*z^2=2290.004; WA=29.024; RMS^2=2380.008
+R7: alpha=0.002; z=100.000
+  t1 = AND(Impact.High=0.002, Urgency.High=0.917) = 0.002
+  alpha*z=0.247; alpha*z^2=24.726; WA=0.257; RMS^2=25.698
+Сумма alpha = 0.962
+Сумма alpha*z = 61.108
+Сумма alpha*z^2 = 4123.725
+Priority (WA) = 63.510
+Priority (RMS) = 65.466
+
+Инцидент: INC-008
+Задержки доставки корпоративной электронной почты
+Пользователи: всего 1000, затронуто 700
+Impact = 70.000; Urgency = 5.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.004; Medium=0.558; High=0.354
+  Urgency: Low=0.083; Medium=1.000; High=0.083
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.004; z=0.000
+  t1 = AND(Impact.Low=0.004, Urgency.Low=0.083) = 0.004
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.004; z=25.000
+  t1 = AND(Impact.Low=0.004, Urgency.Medium=1.000) = 0.004
+  alpha*z=0.112; alpha*z^2=2.810; WA=0.096; RMS^2=2.401
+R3: alpha=0.083; z=30.000
+  t1 = AND(Impact.Medium=0.558, Urgency.Low=0.083) = 0.083
+  alpha*z=2.495; alpha*z^2=74.855; WA=2.132; RMS^2=63.949
+R4: alpha=0.558; z=50.000
+  t1 = AND(Impact.Medium=0.558, Urgency.Medium=1.000) = 0.558
+  alpha*z=27.885; alpha*z^2=1394.246; WA=23.822; RMS^2=1191.101
+R5: alpha=0.083; z=57.000
+  t1 = AND(Impact.Low=0.004, Urgency.High=0.083) = 0.004
+  t2 = AND(Impact.High=0.354, Urgency.Low=0.083) = 0.083
+  t3 = OR(t1=0.004, t2=0.083) = 0.083
+  alpha*z=4.741; alpha*z^2=270.228; WA=4.050; RMS^2=230.855
+R6: alpha=0.354; z=82.000
+  t1 = AND(Impact.Medium=0.558, Urgency.High=0.083) = 0.083
+  t2 = AND(Impact.High=0.354, Urgency.Medium=1.000) = 0.354
+  t3 = OR(t1=0.083, t2=0.354) = 0.354
+  alpha*z=29.056; alpha*z^2=2382.607; WA=24.823; RMS^2=2035.455
+R7: alpha=0.083; z=100.000
+  t1 = AND(Impact.High=0.354, Urgency.High=0.083) = 0.083
+  alpha*z=8.317; alpha*z^2=831.727; WA=7.105; RMS^2=710.542
+Сумма alpha = 1.171
+Сумма alpha*z = 72.607
+Сумма alpha*z^2 = 4956.474
+Priority (WA) = 62.028
+Priority (RMS) = 65.072
+
+Инцидент: INC-009
+Нарушения работы системы аутентификации
+Пользователи: всего 1000, затронуто 600
+Impact = 60.000; Urgency = 9.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.015; Medium=0.953; High=0.142
+  Urgency: Low=0.001; Medium=0.059; High=0.917
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.001; z=0.000
+  t1 = AND(Impact.Low=0.015, Urgency.Low=0.001) = 0.001
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.015; z=25.000
+  t1 = AND(Impact.Low=0.015, Urgency.Medium=0.059) = 0.015
+  alpha*z=0.369; alpha*z^2=9.234; WA=0.322; RMS^2=8.040
+R3: alpha=0.001; z=30.000
+  t1 = AND(Impact.Medium=0.953, Urgency.Low=0.001) = 0.001
+  alpha*z=0.022; alpha*z^2=0.671; WA=0.019; RMS^2=0.585
+R4: alpha=0.059; z=50.000
+  t1 = AND(Impact.Medium=0.953, Urgency.Medium=0.059) = 0.059
+  alpha*z=2.941; alpha*z^2=147.059; WA=2.561; RMS^2=128.040
+R5: alpha=0.015; z=57.000
+  t1 = AND(Impact.Low=0.015, Urgency.High=0.917) = 0.015
+  t2 = AND(Impact.High=0.142, Urgency.Low=0.001) = 0.001
+  t3 = OR(t1=0.015, t2=0.001) = 0.015
+  alpha*z=0.842; alpha*z^2=48.001; WA=0.733; RMS^2=41.793
+R6: alpha=0.917; z=82.000
+  t1 = AND(Impact.Medium=0.953, Urgency.High=0.917) = 0.917
+  t2 = AND(Impact.High=0.142, Urgency.Medium=0.059) = 0.059
+  t3 = OR(t1=0.917, t2=0.059) = 0.917
+  alpha*z=75.180; alpha*z^2=6164.747; WA=65.457; RMS^2=5367.454
+R7: alpha=0.142; z=100.000
+  t1 = AND(Impact.High=0.142, Urgency.High=0.917) = 0.142
+  alpha*z=14.185; alpha*z^2=1418.511; WA=12.351; RMS^2=1235.053
+Сумма alpha = 1.149
+Сумма alpha*z = 93.540
+Сумма alpha*z^2 = 7788.222
+Priority (WA) = 81.442
+Priority (RMS) = 82.347
+
+Инцидент: INC-010
+Полная недоступность критически важного сервиса организации
+Пользователи: всего 500, затронуто 500
+Impact = 100.000; Urgency = 10.000
+Операции: минимум / максимум
+Фаззификация и активация элементарных условий:
+  Impact: Low=0.000; Medium=0.031; High=0.953
+  Urgency: Low=0.000; Medium=0.025; High=0.973
+Активированные правила: R1, R2, R3, R4, R5, R6, R7
+R1: alpha=0.000; z=0.000
+  t1 = AND(Impact.Low=0.000, Urgency.Low=0.000) = 0.000
+  alpha*z=0.000; alpha*z^2=0.000; WA=0.000; RMS^2=0.000
+R2: alpha=0.000; z=25.000
+  t1 = AND(Impact.Low=0.000, Urgency.Medium=0.025) = 0.000
+  alpha*z=0.003; alpha*z^2=0.077; WA=0.003; RMS^2=0.076
+R3: alpha=0.000; z=30.000
+  t1 = AND(Impact.Medium=0.031, Urgency.Low=0.000) = 0.000
+  alpha*z=0.007; alpha*z^2=0.202; WA=0.007; RMS^2=0.200
+R4: alpha=0.025; z=50.000
+  t1 = AND(Impact.Medium=0.031, Urgency.Medium=0.025) = 0.025
+  alpha*z=1.248; alpha*z^2=62.402; WA=1.236; RMS^2=61.815
+R5: alpha=0.000; z=57.000
+  t1 = AND(Impact.Low=0.000, Urgency.High=0.973) = 0.000
+  t2 = AND(Impact.High=0.953, Urgency.Low=0.000) = 0.000
+  t3 = OR(t1=0.000, t2=0.000) = 0.000
+  alpha*z=0.013; alpha*z^2=0.730; WA=0.013; RMS^2=0.724
+R6: alpha=0.031; z=82.000
+  t1 = AND(Impact.Medium=0.031, Urgency.High=0.973) = 0.031
+  t2 = AND(Impact.High=0.953, Urgency.Medium=0.025) = 0.025
+  t3 = OR(t1=0.031, t2=0.025) = 0.031
+  alpha*z=2.564; alpha*z^2=210.258; WA=2.540; RMS^2=208.279
+R7: alpha=0.953; z=100.000
+  t1 = AND(Impact.High=0.953, Urgency.High=0.973) = 0.953
+  alpha*z=95.257; alpha*z^2=9525.741; WA=94.361; RMS^2=9436.087
+Сумма alpha = 1.010
+Сумма alpha*z = 99.092
+Сумма alpha*z^2 = 9799.411
+Priority (WA) = 98.160
+Priority (RMS) = 98.525
+
+Очередь по WA (по убыванию; равенство: порядок входного файла)
+Место  ID        Impact   Urgency   Priority
+    1  INC-010   100.000   10.000     98.160
+    2  INC-009    60.000    9.000     81.442
+    3  INC-006    90.000    4.000     72.895
+    4  INC-005    35.000    8.000     66.623
+    5  INC-004    65.000    6.000     63.532
+    6  INC-007    25.000    9.000     63.510
+    7  INC-008    70.000    5.000     62.028
+    8  INC-001    80.000    1.000     52.432
+    9  INC-003    50.000    5.000     50.106
+   10  INC-002    20.000    3.000     20.983
+
+Очередь по RMS (по убыванию; равенство: порядок входного файла)
+Место  ID        Impact   Urgency   Priority
+    1  INC-010   100.000   10.000     98.525
+    2  INC-009    60.000    9.000     82.347
+    3  INC-006    90.000    4.000     74.639
+    4  INC-005    35.000    8.000     69.671
+    5  INC-004    65.000    6.000     67.036
+    6  INC-007    25.000    9.000     65.466
+    7  INC-008    70.000    5.000     65.072
+    8  INC-001    80.000    1.000     54.103
+    9  INC-003    50.000    5.000     52.881
+   10  INC-002    20.000    3.000     27.682

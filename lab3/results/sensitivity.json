@@ -1,0 +1,2124 @@
+{
+  "config": {
+    "name": "Эксперимент 3: изменение трёх функций",
+    "operations": "minmax",
+    "membership": {
+      "impact": {
+        "low": {
+          "type": "sigmoid",
+          "a": -0.12,
+          "c": 28
+        },
+        "medium": {
+          "type": "gaussian",
+          "c": 50,
+          "sigma": 20
+        },
+        "high": {
+          "type": "sigmoid",
+          "a": 0.12,
+          "c": 75
+        }
+      },
+      "urgency": {
+        "low": {
+          "type": "sigmoid",
+          "a": -1.2,
+          "c": 3
+        },
+        "medium": {
+          "type": "bell",
+          "a": 2,
+          "b": 2,
+          "c": 5
+        },
+        "high": {
+          "type": "sigmoid",
+          "a": 1.2,
+          "c": 7.4
+        }
+      }
+    },
+    "consequents": {
+      "R1": 0,
+      "R2": 25,
+      "R3": 30,
+      "R4": 50,
+      "R5": 57,
+      "R6": 82,
+      "R7": 100
+    }
+  },
+  "results": [
+    {
+      "incident": {
+        "id": "INC-001",
+        "description": "Некорректное отображение внутреннего информационного портала",
+        "n_total": 1000,
+        "n_affected": 800,
+        "impact": 80.0,
+        "urgency": 1.0,
+        "reason": "Порталом пользуются 1000 сотрудников; у 800 нарушена вёрстка. Текст доступен, работу можно продолжать: срочность 1."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.001946060985085558,
+          "medium": 0.32465246735834974,
+          "high": 0.6456563062257954
+        },
+        "urgency": {
+          "low": 0.9168273035060777,
+          "medium": 0.058823529411764705,
+          "high": 0.00046176157652407526
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.001946060985085558,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.001946060985085558,
+              "b": 0.9168273035060777,
+              "value": 0.001946060985085558
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.001946060985085558,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.001946060985085558,
+              "b": 0.058823529411764705,
+              "value": 0.001946060985085558
+            }
+          ],
+          "weighted": 0.048651524627138946,
+          "weighted_square": 1.2162881156784737,
+          "wa_contribution": 0.04454004566335957,
+          "rms_square_contribution": 1.1135011415839893
+        },
+        {
+          "id": "R3",
+          "alpha": 0.32465246735834974,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 0.32465246735834974,
+              "b": 0.9168273035060777,
+              "value": 0.32465246735834974
+            }
+          ],
+          "weighted": 9.739574020750492,
+          "weighted_square": 292.18722062251476,
+          "wa_contribution": 8.91649490844349,
+          "rms_square_contribution": 267.49484725330467
+        },
+        {
+          "id": "R4",
+          "alpha": 0.058823529411764705,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 0.32465246735834974,
+              "b": 0.058823529411764705,
+              "value": 0.058823529411764705
+            }
+          ],
+          "weighted": 2.941176470588235,
+          "weighted_square": 147.05882352941174,
+          "wa_contribution": 2.6926213578705362,
+          "rms_square_contribution": 134.63106789352682
+        },
+        {
+          "id": "R5",
+          "alpha": 0.6456563062257954,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.001946060985085558,
+              "b": 0.00046176157652407526,
+              "value": 0.00046176157652407526
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.6456563062257954,
+              "b": 0.9168273035060777,
+              "value": 0.6456563062257954
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.00046176157652407526,
+              "b": 0.6456563062257954,
+              "value": 0.6456563062257954
+            }
+          ],
+          "weighted": 36.802409454870336,
+          "weighted_square": 2097.737338927609,
+          "wa_contribution": 33.69228426455535,
+          "rms_square_contribution": 1920.4602030796548
+        },
+        {
+          "id": "R6",
+          "alpha": 0.058823529411764705,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 0.32465246735834974,
+              "b": 0.00046176157652407526,
+              "value": 0.00046176157652407526
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.6456563062257954,
+              "b": 0.058823529411764705,
+              "value": 0.058823529411764705
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.00046176157652407526,
+              "b": 0.058823529411764705,
+              "value": 0.058823529411764705
+            }
+          ],
+          "weighted": 4.823529411764706,
+          "weighted_square": 395.52941176470586,
+          "wa_contribution": 4.41589902690768,
+          "rms_square_contribution": 362.1037202064297
+        },
+        {
+          "id": "R7",
+          "alpha": 0.00046176157652407526,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.6456563062257954,
+              "b": 0.00046176157652407526,
+              "value": 0.00046176157652407526
+            }
+          ],
+          "weighted": 0.046176157652407526,
+          "weighted_square": 4.617615765240752,
+          "wa_contribution": 0.042273868828551636,
+          "rms_square_contribution": 4.227386882855163
+        }
+      ],
+      "alpha_sum": 1.0923097159543698,
+      "weighted_sum": 54.40151704025332,
+      "weighted_square_sum": 2938.3466987251604,
+      "wa": 49.804113472268966,
+      "rms": 51.865506133241915
+    },
+    {
+      "incident": {
+        "id": "INC-002",
+        "description": "Сбои печати в одном подразделении",
+        "n_total": 120,
+        "n_affected": 24,
+        "impact": 20.0,
+        "urgency": 3.0,
+        "reason": "Сервисом печати пользуются 120 сотрудников, сбой у 24 сотрудников одного подразделения. Доступен соседний принтер, но требуется дополнительное время: срочность 3."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.7231218051243898,
+          "medium": 0.32465246735834974,
+          "high": 0.0013585199504289594
+        },
+        "urgency": {
+          "low": 0.5,
+          "medium": 0.5,
+          "high": 0.005066629333466254
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.5,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.7231218051243898,
+              "b": 0.5,
+              "value": 0.5
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.5,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.7231218051243898,
+              "b": 0.5,
+              "value": 0.5
+            }
+          ],
+          "weighted": 12.5,
+          "weighted_square": 312.5,
+          "wa_contribution": 7.526508150962175,
+          "rms_square_contribution": 188.16270377405436
+        },
+        {
+          "id": "R3",
+          "alpha": 0.32465246735834974,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 0.32465246735834974,
+              "b": 0.5,
+              "value": 0.32465246735834974
+            }
+          ],
+          "weighted": 9.739574020750492,
+          "weighted_square": 292.18722062251476,
+          "wa_contribution": 5.864398660326242,
+          "rms_square_contribution": 175.93195980978726
+        },
+        {
+          "id": "R4",
+          "alpha": 0.32465246735834974,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 0.32465246735834974,
+              "b": 0.5,
+              "value": 0.32465246735834974
+            }
+          ],
+          "weighted": 16.232623367917487,
+          "weighted_square": 811.6311683958744,
+          "wa_contribution": 9.773997767210403,
+          "rms_square_contribution": 488.69988836052016
+        },
+        {
+          "id": "R5",
+          "alpha": 0.005066629333466254,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.7231218051243898,
+              "b": 0.005066629333466254,
+              "value": 0.005066629333466254
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.0013585199504289594,
+              "b": 0.5,
+              "value": 0.0013585199504289594
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.005066629333466254,
+              "b": 0.0013585199504289594,
+              "value": 0.005066629333466254
+            }
+          ],
+          "weighted": 0.2887978720075765,
+          "weighted_square": 16.461478704431862,
+          "wa_contribution": 0.17389116301164445,
+          "rms_square_contribution": 9.911796291663734
+        },
+        {
+          "id": "R6",
+          "alpha": 0.005066629333466254,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 0.32465246735834974,
+              "b": 0.005066629333466254,
+              "value": 0.005066629333466254
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.0013585199504289594,
+              "b": 0.5,
+              "value": 0.0013585199504289594
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.005066629333466254,
+              "b": 0.0013585199504289594,
+              "value": 0.005066629333466254
+            }
+          ],
+          "weighted": 0.4154636053442328,
+          "weighted_square": 34.06801563822709,
+          "wa_contribution": 0.25015921696412,
+          "rms_square_contribution": 20.51305579105784
+        },
+        {
+          "id": "R7",
+          "alpha": 0.0013585199504289594,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.0013585199504289594,
+              "b": 0.005066629333466254,
+              "value": 0.0013585199504289594
+            }
+          ],
+          "weighted": 0.13585199504289594,
+          "weighted_square": 13.585199504289594,
+          "wa_contribution": 0.08179929184118634,
+          "rms_square_contribution": 8.179929184118635
+        }
+      ],
+      "alpha_sum": 1.6607967133340609,
+      "weighted_sum": 39.312310861062684,
+      "weighted_square_sum": 1480.4330828653376,
+      "wa": 23.67075425031577,
+      "rms": 29.856311446848252
+    },
+    {
+      "incident": {
+        "id": "INC-003",
+        "description": "Задержка формирования аналитических отчётов",
+        "n_total": 200,
+        "n_affected": 100,
+        "impact": 50.0,
+        "urgency": 5.0,
+        "reason": "Из 200 аналитиков и руководителей 100 ожидают отчёты. Решения подразделений задерживаются, но доступны вчерашние отчёты и ручная выгрузка: срочность 5."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.06660803557509068,
+          "medium": 1.0,
+          "high": 0.04742587317756679
+        },
+        "urgency": {
+          "low": 0.08317269649392238,
+          "medium": 1.0,
+          "high": 0.0531511363980637
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.06660803557509068,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.06660803557509068,
+              "b": 0.08317269649392238,
+              "value": 0.06660803557509068
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.06660803557509068,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.06660803557509068,
+              "b": 1.0,
+              "value": 0.06660803557509068
+            }
+          ],
+          "weighted": 1.665200889377267,
+          "weighted_square": 41.63002223443167,
+          "wa_contribution": 1.2153713838772333,
+          "rms_square_contribution": 30.384284596930833
+        },
+        {
+          "id": "R3",
+          "alpha": 0.08317269649392238,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 1.0,
+              "b": 0.08317269649392238,
+              "value": 0.08317269649392238
+            }
+          ],
+          "weighted": 2.4951808948176715,
+          "weighted_square": 74.85542684453014,
+          "wa_contribution": 1.8211445096529306,
+          "rms_square_contribution": 54.634335289587916
+        },
+        {
+          "id": "R4",
+          "alpha": 1.0,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 1.0,
+              "b": 1.0,
+              "value": 1.0
+            }
+          ],
+          "weighted": 50.0,
+          "weighted_square": 2500.0,
+          "wa_contribution": 36.49323609032374,
+          "rms_square_contribution": 1824.661804516187
+        },
+        {
+          "id": "R5",
+          "alpha": 0.0531511363980637,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.06660803557509068,
+              "b": 0.0531511363980637,
+              "value": 0.0531511363980637
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.04742587317756679,
+              "b": 0.08317269649392238,
+              "value": 0.04742587317756679
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.0531511363980637,
+              "b": 0.04742587317756679,
+              "value": 0.0531511363980637
+            }
+          ],
+          "weighted": 3.029614774689631,
+          "weighted_square": 172.68804215730898,
+          "wa_contribution": 2.2112089447096337,
+          "rms_square_contribution": 126.03890984844912
+        },
+        {
+          "id": "R6",
+          "alpha": 0.0531511363980637,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 1.0,
+              "b": 0.0531511363980637,
+              "value": 0.0531511363980637
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.04742587317756679,
+              "b": 1.0,
+              "value": 0.04742587317756679
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.0531511363980637,
+              "b": 0.04742587317756679,
+              "value": 0.0531511363980637
+            }
+          ],
+          "weighted": 4.358393184641224,
+          "weighted_square": 357.38824114058036,
+          "wa_contribution": 3.1810374292314023,
+          "rms_square_contribution": 260.84506919697503
+        },
+        {
+          "id": "R7",
+          "alpha": 0.04742587317756679,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.04742587317756679,
+              "b": 0.0531511363980637,
+              "value": 0.04742587317756679
+            }
+          ],
+          "weighted": 4.742587317756679,
+          "weighted_square": 474.2587317756679,
+          "wa_contribution": 3.461447173317394,
+          "rms_square_contribution": 346.1447173317394
+        }
+      ],
+      "alpha_sum": 1.370116913617798,
+      "weighted_sum": 66.29097706128248,
+      "weighted_square_sum": 3620.820464152519,
+      "wa": 48.383445531112336,
+      "rms": 51.40728665062833
+    },
+    {
+      "incident": {
+        "id": "INC-004",
+        "description": "Снижение производительности CRM-системы",
+        "n_total": 400,
+        "n_affected": 260,
+        "impact": 65.0,
+        "urgency": 6.0,
+        "reason": "CRM используют 400 сотрудников продаж, у 260 операции выполняются медленно. Обработка клиентов существенно затруднена, часть сведений можно временно фиксировать вручную: срочность 6."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.011658416554833108,
+          "medium": 0.7548396019890073,
+          "high": 0.23147521650098238
+        },
+        "urgency": {
+          "low": 0.02659699357686586,
+          "medium": 0.9411764705882353,
+          "high": 0.15709546888545267
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.011658416554833108,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.011658416554833108,
+              "b": 0.02659699357686586,
+              "value": 0.011658416554833108
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.011658416554833108,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.011658416554833108,
+              "b": 0.9411764705882353,
+              "value": 0.011658416554833108
+            }
+          ],
+          "weighted": 0.2914604138708277,
+          "weighted_square": 7.286510346770693,
+          "wa_contribution": 0.23891742838596336,
+          "rms_square_contribution": 5.972935709649084
+        },
+        {
+          "id": "R3",
+          "alpha": 0.02659699357686586,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 0.7548396019890073,
+              "b": 0.02659699357686586,
+              "value": 0.02659699357686586
+            }
+          ],
+          "weighted": 0.7979098073059758,
+          "weighted_square": 23.937294219179275,
+          "wa_contribution": 0.654066728011889,
+          "rms_square_contribution": 19.622001840356674
+        },
+        {
+          "id": "R4",
+          "alpha": 0.7548396019890073,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 0.7548396019890073,
+              "b": 0.9411764705882353,
+              "value": 0.7548396019890073
+            }
+          ],
+          "weighted": 37.741980099450366,
+          "weighted_square": 1887.0990049725183,
+          "wa_contribution": 30.93804989775121,
+          "rms_square_contribution": 1546.9024948875606
+        },
+        {
+          "id": "R5",
+          "alpha": 0.02659699357686586,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.011658416554833108,
+              "b": 0.15709546888545267,
+              "value": 0.011658416554833108
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.23147521650098238,
+              "b": 0.02659699357686586,
+              "value": 0.02659699357686586
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.011658416554833108,
+              "b": 0.02659699357686586,
+              "value": 0.02659699357686586
+            }
+          ],
+          "weighted": 1.516028633881354,
+          "weighted_square": 86.41363213123718,
+          "wa_contribution": 1.2427267832225892,
+          "rms_square_contribution": 70.83542664368758
+        },
+        {
+          "id": "R6",
+          "alpha": 0.23147521650098238,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 0.7548396019890073,
+              "b": 0.15709546888545267,
+              "value": 0.15709546888545267
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.23147521650098238,
+              "b": 0.9411764705882353,
+              "value": 0.23147521650098238
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.15709546888545267,
+              "b": 0.23147521650098238,
+              "value": 0.23147521650098238
+            }
+          ],
+          "weighted": 18.980967753080556,
+          "weighted_square": 1556.4393557526055,
+          "wa_contribution": 15.559176437088015,
+          "rms_square_contribution": 1275.852467841217
+        },
+        {
+          "id": "R7",
+          "alpha": 0.15709546888545267,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.23147521650098238,
+              "b": 0.15709546888545267,
+              "value": 0.15709546888545267
+            }
+          ],
+          "weighted": 15.709546888545267,
+          "weighted_square": 1570.9546888545267,
+          "wa_contribution": 12.877510512914336,
+          "rms_square_contribution": 1287.7510512914337
+        }
+      ],
+      "alpha_sum": 1.2199211076388403,
+      "weighted_sum": 75.03789359613435,
+      "weighted_square_sum": 5132.1304862768375,
+      "wa": 61.510447787374005,
+      "rms": 64.86090022666895
+    },
+    {
+      "incident": {
+        "id": "INC-005",
+        "description": "Недоступность VPN для части удалённых сотрудников",
+        "n_total": 300,
+        "n_affected": 105,
+        "impact": 35.0,
+        "urgency": 8.0,
+        "reason": "Из 300 удалённых сотрудников 105 не могут подключиться. Важные внутренние ресурсы доступны только через VPN, полноценного обхода нет: срочность 8."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.30153478399746125,
+          "medium": 0.7548396019890073,
+          "high": 0.008162571153159897
+        },
+        "urgency": {
+          "low": 0.0024726231566347748,
+          "medium": 0.16494845360824742,
+          "high": 0.6726070170677603
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.0024726231566347748,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.30153478399746125,
+              "b": 0.0024726231566347748,
+              "value": 0.0024726231566347748
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.16494845360824742,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.30153478399746125,
+              "b": 0.16494845360824742,
+              "value": 0.16494845360824742
+            }
+          ],
+          "weighted": 4.123711340206185,
+          "weighted_square": 103.09278350515463,
+          "wa_contribution": 3.13079164663468,
+          "rms_square_contribution": 78.26979116586699
+        },
+        {
+          "id": "R3",
+          "alpha": 0.0024726231566347748,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 0.7548396019890073,
+              "b": 0.0024726231566347748,
+              "value": 0.0024726231566347748
+            }
+          ],
+          "weighted": 0.07417869469904324,
+          "weighted_square": 2.2253608409712973,
+          "wa_contribution": 0.05631772414759199,
+          "rms_square_contribution": 1.6895317244277597
+        },
+        {
+          "id": "R4",
+          "alpha": 0.16494845360824742,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 0.7548396019890073,
+              "b": 0.16494845360824742,
+              "value": 0.16494845360824742
+            }
+          ],
+          "weighted": 8.24742268041237,
+          "weighted_square": 412.3711340206185,
+          "wa_contribution": 6.26158329326936,
+          "rms_square_contribution": 313.07916466346796
+        },
+        {
+          "id": "R5",
+          "alpha": 0.30153478399746125,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.30153478399746125,
+              "b": 0.6726070170677603,
+              "value": 0.30153478399746125
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.008162571153159897,
+              "b": 0.0024726231566347748,
+              "value": 0.0024726231566347748
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.30153478399746125,
+              "b": 0.0024726231566347748,
+              "value": 0.30153478399746125
+            }
+          ],
+          "weighted": 17.18748268785529,
+          "weighted_square": 979.6865132077515,
+          "wa_contribution": 13.049028602260265,
+          "rms_square_contribution": 743.7946303288351
+        },
+        {
+          "id": "R6",
+          "alpha": 0.6726070170677603,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 0.7548396019890073,
+              "b": 0.6726070170677603,
+              "value": 0.6726070170677603
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.008162571153159897,
+              "b": 0.16494845360824742,
+              "value": 0.008162571153159897
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.6726070170677603,
+              "b": 0.008162571153159897,
+              "value": 0.6726070170677603
+            }
+          ],
+          "weighted": 55.153775399556345,
+          "weighted_square": 4522.60958276362,
+          "wa_contribution": 41.873682480564355,
+          "rms_square_contribution": 3433.6419634062772
+        },
+        {
+          "id": "R7",
+          "alpha": 0.008162571153159897,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.008162571153159897,
+              "b": 0.6726070170677603,
+              "value": 0.008162571153159897
+            }
+          ],
+          "weighted": 0.8162571153159897,
+          "weighted_square": 81.62571153159897,
+          "wa_contribution": 0.6197162573483247,
+          "rms_square_contribution": 61.971625734832465
+        }
+      ],
+      "alpha_sum": 1.3171465257481458,
+      "weighted_sum": 85.60282791804522,
+      "weighted_square_sum": 6101.611085869715,
+      "wa": 64.99112000422457,
+      "rms": 68.06207980236651
+    },
+    {
+      "incident": {
+        "id": "INC-006",
+        "description": "Недоступность кадрового портала",
+        "n_total": 1000,
+        "n_affected": 900,
+        "impact": 90.0,
+        "urgency": 4.0,
+        "reason": "Кадровый портал обслуживает 1000 сотрудников, доступ отсутствует у 900. Заявления принимает отдел кадров по почте, расчёт зарплаты не затронут и срочного кадрового срока сегодня нет: срочность 4."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.0005869404960808027,
+          "medium": 0.1353352832366127,
+          "high": 0.8581489350995123
+        },
+        "urgency": {
+          "low": 0.23147521650098238,
+          "medium": 0.9411764705882353,
+          "high": 0.016626356107881622
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.0005869404960808027,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.0005869404960808027,
+              "b": 0.23147521650098238,
+              "value": 0.0005869404960808027
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.0005869404960808027,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.0005869404960808027,
+              "b": 0.9411764705882353,
+              "value": 0.0005869404960808027
+            }
+          ],
+          "weighted": 0.014673512402020068,
+          "weighted_square": 0.3668378100505017,
+          "wa_contribution": 0.01064767877346296,
+          "rms_square_contribution": 0.26619196933657396
+        },
+        {
+          "id": "R3",
+          "alpha": 0.1353352832366127,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 0.1353352832366127,
+              "b": 0.23147521650098238,
+              "value": 0.1353352832366127
+            }
+          ],
+          "weighted": 4.060058497098381,
+          "weighted_square": 121.80175491295142,
+          "wa_contribution": 2.9461384223603444,
+          "rms_square_contribution": 88.38415267081034
+        },
+        {
+          "id": "R4",
+          "alpha": 0.1353352832366127,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 0.1353352832366127,
+              "b": 0.9411764705882353,
+              "value": 0.1353352832366127
+            }
+          ],
+          "weighted": 6.766764161830635,
+          "weighted_square": 338.3382080915318,
+          "wa_contribution": 4.910230703933908,
+          "rms_square_contribution": 245.5115351966954
+        },
+        {
+          "id": "R5",
+          "alpha": 0.23147521650098238,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.0005869404960808027,
+              "b": 0.016626356107881622,
+              "value": 0.0005869404960808027
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.8581489350995123,
+              "b": 0.23147521650098238,
+              "value": 0.23147521650098238
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.0005869404960808027,
+              "b": 0.23147521650098238,
+              "value": 0.23147521650098238
+            }
+          ],
+          "weighted": 13.194087340555996,
+          "weighted_square": 752.0629784116918,
+          "wa_contribution": 9.574149655668943,
+          "rms_square_contribution": 545.7265303731299
+        },
+        {
+          "id": "R6",
+          "alpha": 0.8581489350995123,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 0.1353352832366127,
+              "b": 0.016626356107881622,
+              "value": 0.016626356107881622
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.8581489350995123,
+              "b": 0.9411764705882353,
+              "value": 0.8581489350995123
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.016626356107881622,
+              "b": 0.8581489350995123,
+              "value": 0.8581489350995123
+            }
+          ],
+          "weighted": 70.36821267816,
+          "weighted_square": 5770.19343960912,
+          "wa_contribution": 51.06194780989334,
+          "rms_square_contribution": 4187.079720411253
+        },
+        {
+          "id": "R7",
+          "alpha": 0.016626356107881622,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.8581489350995123,
+              "b": 0.016626356107881622,
+              "value": 0.016626356107881622
+            }
+          ],
+          "weighted": 1.6626356107881621,
+          "weighted_square": 166.26356107881622,
+          "wa_contribution": 1.2064739113557825,
+          "rms_square_contribution": 120.64739113557826
+        }
+      ],
+      "alpha_sum": 1.3780949551737633,
+      "weighted_sum": 96.0664318008352,
+      "weighted_square_sum": 7149.026779914162,
+      "wa": 69.70958818198578,
+      "rms": 72.02510341371821
+    },
+    {
+      "incident": {
+        "id": "INC-007",
+        "description": "Нарушение работы модуля ERP",
+        "n_total": 200,
+        "n_affected": 50,
+        "impact": 25.0,
+        "urgency": 9.0,
+        "reason": "Модулем ERP пользуются 200 сотрудников, у 50 работников склада остановлена отгрузка. Ближайший срок отправки через час, корректного ручного оформления нет: срочность 9."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.5890404340586651,
+          "medium": 0.45783336177161427,
+          "high": 0.0024726231566347748
+        },
+        "urgency": {
+          "low": 0.0007460288338366976,
+          "medium": 0.058823529411764705,
+          "high": 0.8721384336809186
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.0007460288338366976,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.5890404340586651,
+              "b": 0.0007460288338366976,
+              "value": 0.0007460288338366976
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.058823529411764705,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.5890404340586651,
+              "b": 0.058823529411764705,
+              "value": 0.058823529411764705
+            }
+          ],
+          "weighted": 1.4705882352941175,
+          "weighted_square": 36.764705882352935,
+          "wa_contribution": 1.2585420962805391,
+          "rms_square_contribution": 31.463552407013474
+        },
+        {
+          "id": "R3",
+          "alpha": 0.0007460288338366976,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 0.45783336177161427,
+              "b": 0.0007460288338366976,
+              "value": 0.0007460288338366976
+            }
+          ],
+          "weighted": 0.02238086501510093,
+          "weighted_square": 0.6714259504530279,
+          "wa_contribution": 0.019153737325420295,
+          "rms_square_contribution": 0.5746121197626088
+        },
+        {
+          "id": "R4",
+          "alpha": 0.058823529411764705,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 0.45783336177161427,
+              "b": 0.058823529411764705,
+              "value": 0.058823529411764705
+            }
+          ],
+          "weighted": 2.941176470588235,
+          "weighted_square": 147.05882352941174,
+          "wa_contribution": 2.5170841925610783,
+          "rms_square_contribution": 125.8542096280539
+        },
+        {
+          "id": "R5",
+          "alpha": 0.5890404340586651,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.5890404340586651,
+              "b": 0.8721384336809186,
+              "value": 0.5890404340586651
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.0024726231566347748,
+              "b": 0.0007460288338366976,
+              "value": 0.0007460288338366976
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.5890404340586651,
+              "b": 0.0007460288338366976,
+              "value": 0.5890404340586651
+            }
+          ],
+          "weighted": 33.57530474134391,
+          "weighted_square": 1913.7923702566031,
+          "wa_contribution": 28.73403540045165,
+          "rms_square_contribution": 1637.840017825744
+        },
+        {
+          "id": "R6",
+          "alpha": 0.45783336177161427,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 0.45783336177161427,
+              "b": 0.8721384336809186,
+              "value": 0.45783336177161427
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.0024726231566347748,
+              "b": 0.058823529411764705,
+              "value": 0.0024726231566347748
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.45783336177161427,
+              "b": 0.0024726231566347748,
+              "value": 0.45783336177161427
+            }
+          ],
+          "weighted": 37.54233566527237,
+          "weighted_square": 3078.4715245523344,
+          "wa_contribution": 32.12905468265888,
+          "rms_square_contribution": 2634.582483978029
+        },
+        {
+          "id": "R7",
+          "alpha": 0.0024726231566347748,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.0024726231566347748,
+              "b": 0.8721384336809186,
+              "value": 0.0024726231566347748
+            }
+          ],
+          "weighted": 0.24726231566347748,
+          "weighted_square": 24.72623156634775,
+          "wa_contribution": 0.21160922249867947,
+          "rms_square_contribution": 21.160922249867948
+        }
+      ],
+      "alpha_sum": 1.168485535478117,
+      "weighted_sum": 75.79904829317721,
+      "weighted_square_sum": 5201.485081737503,
+      "wa": 64.86947933177625,
+      "rms": 66.7193809789065
+    },
+    {
+      "incident": {
+        "id": "INC-008",
+        "description": "Задержки доставки корпоративной электронной почты",
+        "n_total": 1000,
+        "n_affected": 700,
+        "impact": 70.0,
+        "urgency": 5.0,
+        "reason": "Почтой пользуются 1000 сотрудников, у 700 доставка запаздывает. Согласования затруднены, но срочные сообщения можно передавать по телефону и в корпоративном чате: срочность 5."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.006432108466918635,
+          "medium": 0.6065306597126334,
+          "high": 0.3543436937742045
+        },
+        "urgency": {
+          "low": 0.08317269649392238,
+          "medium": 1.0,
+          "high": 0.0531511363980637
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.006432108466918635,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.006432108466918635,
+              "b": 0.08317269649392238,
+              "value": 0.006432108466918635
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.006432108466918635,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.006432108466918635,
+              "b": 1.0,
+              "value": 0.006432108466918635
+            }
+          ],
+          "weighted": 0.16080271167296586,
+          "weighted_square": 4.020067791824147,
+          "wa_contribution": 0.1347619691199421,
+          "rms_square_contribution": 3.3690492279985524
+        },
+        {
+          "id": "R3",
+          "alpha": 0.08317269649392238,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 0.6065306597126334,
+              "b": 0.08317269649392238,
+              "value": 0.08317269649392238
+            }
+          ],
+          "weighted": 2.4951808948176715,
+          "weighted_square": 74.85542684453014,
+          "wa_contribution": 2.0911058476423676,
+          "rms_square_contribution": 62.73317542927103
+        },
+        {
+          "id": "R4",
+          "alpha": 0.6065306597126334,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 0.6065306597126334,
+              "b": 1.0,
+              "value": 0.6065306597126334
+            }
+          ],
+          "weighted": 30.326532985631673,
+          "weighted_square": 1516.3266492815837,
+          "wa_contribution": 25.415387957115428,
+          "rms_square_contribution": 1270.7693978557716
+        },
+        {
+          "id": "R5",
+          "alpha": 0.08317269649392238,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.006432108466918635,
+              "b": 0.0531511363980637,
+              "value": 0.006432108466918635
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.3543436937742045,
+              "b": 0.08317269649392238,
+              "value": 0.08317269649392238
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.006432108466918635,
+              "b": 0.08317269649392238,
+              "value": 0.08317269649392238
+            }
+          ],
+          "weighted": 4.740843700153576,
+          "weighted_square": 270.2280909087538,
+          "wa_contribution": 3.9731011105204987,
+          "rms_square_contribution": 226.46676329966843
+        },
+        {
+          "id": "R6",
+          "alpha": 0.3543436937742045,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 0.6065306597126334,
+              "b": 0.0531511363980637,
+              "value": 0.0531511363980637
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.3543436937742045,
+              "b": 1.0,
+              "value": 0.3543436937742045
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.0531511363980637,
+              "b": 0.3543436937742045,
+              "value": 0.3543436937742045
+            }
+          ],
+          "weighted": 29.05618288948477,
+          "weighted_square": 2382.6069969377513,
+          "wa_contribution": 24.350761131812668,
+          "rms_square_contribution": 1996.762412808639
+        },
+        {
+          "id": "R7",
+          "alpha": 0.0531511363980637,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.3543436937742045,
+              "b": 0.0531511363980637,
+              "value": 0.0531511363980637
+            }
+          ],
+          "weighted": 5.31511363980637,
+          "weighted_square": 531.511363980637,
+          "wa_contribution": 4.454372521113331,
+          "rms_square_contribution": 445.4372521113332
+        }
+      ],
+      "alpha_sum": 1.1932350998065837,
+      "weighted_sum": 72.09465682156703,
+      "weighted_square_sum": 4779.54859574508,
+      "wa": 60.419490537324236,
+      "rms": 63.289320194900824
+    },
+    {
+      "incident": {
+        "id": "INC-009",
+        "description": "Нарушения работы системы аутентификации",
+        "n_total": 1000,
+        "n_affected": 600,
+        "impact": 60.0,
+        "urgency": 9.0,
+        "reason": "Система входа обслуживает 1000 сотрудников, 600 не могут начать новые сеансы в нескольких важных системах. Часть старых сеансов действует, нового обходного входа нет: срочность 9."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.021041347020468282,
+          "medium": 0.8824969025845955,
+          "high": 0.14185106490048782
+        },
+        "urgency": {
+          "low": 0.0007460288338366976,
+          "medium": 0.058823529411764705,
+          "high": 0.8721384336809186
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.0007460288338366976,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.021041347020468282,
+              "b": 0.0007460288338366976,
+              "value": 0.0007460288338366976
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.021041347020468282,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.021041347020468282,
+              "b": 0.058823529411764705,
+              "value": 0.021041347020468282
+            }
+          ],
+          "weighted": 0.526033675511707,
+          "weighted_square": 13.150841887792675,
+          "wa_contribution": 0.4711926134234697,
+          "rms_square_contribution": 11.779815335586742
+        },
+        {
+          "id": "R3",
+          "alpha": 0.0007460288338366976,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 0.8824969025845955,
+              "b": 0.0007460288338366976,
+              "value": 0.0007460288338366976
+            }
+          ],
+          "weighted": 0.02238086501510093,
+          "weighted_square": 0.6714259504530279,
+          "wa_contribution": 0.020047572556804137,
+          "rms_square_contribution": 0.601427176704124
+        },
+        {
+          "id": "R4",
+          "alpha": 0.058823529411764705,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 0.8824969025845955,
+              "b": 0.058823529411764705,
+              "value": 0.058823529411764705
+            }
+          ],
+          "weighted": 2.941176470588235,
+          "weighted_square": 147.05882352941174,
+          "wa_contribution": 2.634547353585245,
+          "rms_square_contribution": 131.72736767926224
+        },
+        {
+          "id": "R5",
+          "alpha": 0.021041347020468282,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.021041347020468282,
+              "b": 0.8721384336809186,
+              "value": 0.021041347020468282
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.14185106490048782,
+              "b": 0.0007460288338366976,
+              "value": 0.0007460288338366976
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.021041347020468282,
+              "b": 0.0007460288338366976,
+              "value": 0.021041347020468282
+            }
+          ],
+          "weighted": 1.199356780166692,
+          "weighted_square": 68.36333646950145,
+          "wa_contribution": 1.074319158605511,
+          "rms_square_contribution": 61.236192040514126
+        },
+        {
+          "id": "R6",
+          "alpha": 0.8721384336809186,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 0.8824969025845955,
+              "b": 0.8721384336809186,
+              "value": 0.8721384336809186
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.14185106490048782,
+              "b": 0.058823529411764705,
+              "value": 0.058823529411764705
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.8721384336809186,
+              "b": 0.058823529411764705,
+              "value": 0.8721384336809186
+            }
+          ],
+          "weighted": 71.51535156183533,
+          "weighted_square": 5864.258828070497,
+          "wa_contribution": 64.05959726730357,
+          "rms_square_contribution": 5252.886975918893
+        },
+        {
+          "id": "R7",
+          "alpha": 0.14185106490048782,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.14185106490048782,
+              "b": 0.8721384336809186,
+              "value": 0.14185106490048782
+            }
+          ],
+          "weighted": 14.185106490048781,
+          "weighted_square": 1418.5106490048781,
+          "wa_contribution": 12.706253819652186,
+          "rms_square_contribution": 1270.6253819652188
+        }
+      ],
+      "alpha_sum": 1.1163877797017812,
+      "weighted_sum": 90.38940584316585,
+      "weighted_square_sum": 7512.013904912534,
+      "wa": 80.96595778512679,
+      "rms": 82.02961148339165
+    },
+    {
+      "incident": {
+        "id": "INC-010",
+        "description": "Полная недоступность критически важного сервиса организации",
+        "n_total": 500,
+        "n_affected": 500,
+        "impact": 100.0,
+        "urgency": 10.0,
+        "reason": "Критически важный сервис используют 500 сотрудников, недоступность затронула всех. Основной процесс организации остановлен, резервного способа работы нет: срочность 10."
+      },
+      "operations": "minmax",
+      "degrees": {
+        "impact": {
+          "low": 0.00017685561880001287,
+          "medium": 0.04393693362340742,
+          "high": 0.9525741268224334
+        },
+        "urgency": {
+          "low": 0.00022481677023329527,
+          "medium": 0.02496099843993759,
+          "high": 0.9577102281579662
+        }
+      },
+      "rules": [
+        {
+          "id": "R1",
+          "alpha": 0.00017685561880001287,
+          "z": 0.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Low",
+              "a": 0.00017685561880001287,
+              "b": 0.00022481677023329527,
+              "value": 0.00017685561880001287
+            }
+          ],
+          "weighted": 0.0,
+          "weighted_square": 0.0,
+          "wa_contribution": 0.0,
+          "rms_square_contribution": 0.0
+        },
+        {
+          "id": "R2",
+          "alpha": 0.00017685561880001287,
+          "z": 25.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.Medium",
+              "a": 0.00017685561880001287,
+              "b": 0.02496099843993759,
+              "value": 0.00017685561880001287
+            }
+          ],
+          "weighted": 0.0044213904700003215,
+          "weighted_square": 0.11053476175000804,
+          "wa_contribution": 0.00432504827383503,
+          "rms_square_contribution": 0.10812620684587575
+        },
+        {
+          "id": "R3",
+          "alpha": 0.00022481677023329527,
+          "z": 30.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Low",
+              "a": 0.04393693362340742,
+              "b": 0.00022481677023329527,
+              "value": 0.00022481677023329527
+            }
+          ],
+          "weighted": 0.006744503106998858,
+          "weighted_square": 0.20233509320996576,
+          "wa_contribution": 0.006597540235074123,
+          "rms_square_contribution": 0.1979262070522237
+        },
+        {
+          "id": "R4",
+          "alpha": 0.02496099843993759,
+          "z": 50.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.Medium",
+              "a": 0.04393693362340742,
+              "b": 0.02496099843993759,
+              "value": 0.02496099843993759
+            }
+          ],
+          "weighted": 1.2480499219968795,
+          "weighted_square": 62.40249609984397,
+          "wa_contribution": 1.2208548865832596,
+          "rms_square_contribution": 61.04274432916298
+        },
+        {
+          "id": "R5",
+          "alpha": 0.00022481677023329527,
+          "z": 57.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Low",
+              "right": "Urgency.High",
+              "a": 0.00017685561880001287,
+              "b": 0.9577102281579662,
+              "value": 0.00017685561880001287
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Low",
+              "a": 0.9525741268224334,
+              "b": 0.00022481677023329527,
+              "value": 0.00022481677023329527
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.00017685561880001287,
+              "b": 0.00022481677023329527,
+              "value": 0.00022481677023329527
+            }
+          ],
+          "weighted": 0.01281455590329783,
+          "weighted_square": 0.7304296864879763,
+          "wa_contribution": 0.012535326446640833,
+          "rms_square_contribution": 0.7145136074585275
+        },
+        {
+          "id": "R6",
+          "alpha": 0.04393693362340742,
+          "z": 82.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.Medium",
+              "right": "Urgency.High",
+              "a": 0.04393693362340742,
+              "b": 0.9577102281579662,
+              "value": 0.04393693362340742
+            },
+            {
+              "name": "t2",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.Medium",
+              "a": 0.9525741268224334,
+              "b": 0.02496099843993759,
+              "value": 0.02496099843993759
+            },
+            {
+              "name": "t3",
+              "operator": "or",
+              "left": "t1",
+              "right": "t2",
+              "a": 0.04393693362340742,
+              "b": 0.02496099843993759,
+              "value": 0.04393693362340742
+            }
+          ],
+          "weighted": 3.6028285571194085,
+          "weighted_square": 295.4319416837915,
+          "wa_contribution": 3.524322843146608,
+          "rms_square_contribution": 288.9944731380218
+        },
+        {
+          "id": "R7",
+          "alpha": 0.9525741268224334,
+          "z": 100.0,
+          "steps": [
+            {
+              "name": "t1",
+              "operator": "and",
+              "left": "Impact.High",
+              "right": "Urgency.High",
+              "a": 0.9525741268224334,
+              "b": 0.9577102281579662,
+              "value": 0.9525741268224334
+            }
+          ],
+          "weighted": 95.25741268224334,
+          "weighted_square": 9525.741268224334,
+          "wa_contribution": 93.18175155231148,
+          "rms_square_contribution": 9318.175155231147
+        }
+      ],
+      "alpha_sum": 1.022275403663845,
+      "weighted_sum": 100.13227161083992,
+      "weighted_square_sum": 9884.619005549417,
+      "wa": 97.9503871969969,
+      "rms": 98.33225787461453
+    }
+  ]
+}
